@@ -1,51 +1,1025 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080914"><title>drowk1o stats</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160609">
+<title>drowk1o stats — Brawl Stars</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap');
-:root{--bg:#080914;--panel:#12172a;--line:#ffffff16;--muted:#8992ae;--purple:#9b75ff;--blue:#5b9dff}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f5f6ff;font:15px/1.55 Manrope,system-ui;background:radial-gradient(ellipse at 12% 5%,#38206466,transparent 35%),radial-gradient(ellipse at 90% 20%,#12466a55,transparent 30%),var(--bg);overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;z-index:-1;width:300px;height:300px;border-radius:50%;filter:blur(90px);opacity:.17;animation:float 12s ease-in-out infinite alternate}body:before{background:#945cff;left:-220px;top:20%}body:after{background:#29b9d7;right:-220px;bottom:0;animation-delay:-5s}
-@keyframes float{to{transform:translate(90px,-50px) scale(1.2)}}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes drift{50%{transform:translateY(-9px) rotate(3deg)}}
-.shell{width:min(1160px,calc(100% - 36px));margin:auto}.top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:11px;font:800 21px 'Space Grotesk';letter-spacing:-.5px}.logo{width:40px;height:40px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--blue));box-shadow:0 8px 30px #805cff55;font-size:21px}.brand em{font-style:normal;color:#a995ff}.nav{font-size:11px;letter-spacing:1px;color:#aab1c9;font-weight:900}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#54e0a0;box-shadow:0 0 12px #54e0a0;margin-right:8px}
-.hero{text-align:center;padding:74px 0 36px;animation:rise .7s ease both}.eyebrow{color:#b7a4ff;font-size:11px;font-weight:900;letter-spacing:3px}.eyebrow:before,.eyebrow:after{content:" — ";color:#8e7aff}
-h1{font:700 clamp(38px,7vw,74px)/1.03 'Space Grotesk';letter-spacing:-3px;margin:18px 0}.gradient{background:linear-gradient(100deg,#c1a5ff,#8d83ff,#68c5ff);background-clip:text;-webkit-background-clip:text;color:transparent}.copy{max-width:590px;margin:0 auto 28px;color:var(--muted)}
-.search{max-width:700px;margin:auto;padding:7px;border:1px solid #aeb9ff33;border-radius:19px;background:#111527eF;box-shadow:0 22px 70px #0008;display:flex;gap:8px;transition:.25s}.search:focus-within{border-color:#9c7cff99;box-shadow:0 0 0 4px #9c7cff18,0 22px 70px #0008}.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font:600 16px Manrope;padding:0 12px}.search input::placeholder{color:#68718d}.search button{border:0;border-radius:13px;padding:14px 20px;color:white;background:linear-gradient(115deg,#956bff,#568fff);font-weight:900;cursor:pointer;transition:.2s}.search button:hover{transform:translateY(-2px);filter:brightness(1.1)}button:disabled{opacity:.6}.hint{font-size:11px;color:#717b98;margin-top:12px}.error{display:none;max-width:700px;margin:14px auto;padding:12px 15px;border-radius:13px;color:#ffabc0;background:#ff547b12;border:1px solid #ff547b38;text-align:left}.loading{display:none;color:#c4b8ff;margin-top:16px;font-size:13px}.spinner{display:inline-block;width:14px;height:14px;border:2px solid #9c85ff44;border-top-color:#b7a4ff;border-radius:50%;vertical-align:-3px;margin-right:8px;animation:spin .8s linear infinite}.pills{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:23px}.pills span{border:1px solid var(--line);background:#ffffff05;border-radius:99px;padding:7px 12px;color:#9da6c2;font-size:11px;font-weight:700}
-.section{padding:20px 0 70px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px;margin:20px auto}.feature,.panel,.stat{background:linear-gradient(145deg,#171c31f2,#0e1323f5);border:1px solid var(--line);border-radius:21px}.feature{padding:22px;transition:.25s}.feature:hover,.stat:hover{transform:translateY(-5px);border-color:#9c7cff77}.ico{font-size:24px}.feature b{display:block;margin:12px 0 4px}.feature small{color:var(--muted);font-size:12px}
-.profile{display:none;animation:rise .5s ease both}.profile-head{display:flex;align-items:center;gap:17px;padding:24px;background:linear-gradient(110deg,#28204a,#17213a 70%,#132b3c);border:1px solid #9b83ff44;border-radius:24px;margin-bottom:14px;overflow:hidden}.avatar{width:72px;height:72px;flex:0 0 72px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(135deg,#a276ff,#4daaff);font-size:32px;box-shadow:0 12px 35px #825dff55}.player-name{font:700 25px 'Space Grotesk'}.tag{color:#aeb8d4;font-size:12px}.club{color:#c1aaff;font-size:12px;margin-top:5px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.stat{padding:18px;transition:.25s;position:relative;overflow:hidden}.stat:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple),var(--blue))}.label{font-size:10px;color:#929bb7;font-weight:900;letter-spacing:1.3px}.value{font:700 clamp(23px,3vw,31px) 'Space Grotesk';margin-top:8px}.sub{font-size:10px;color:#707b99}.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{padding:21px}.panel h2{font:700 15px 'Space Grotesk';margin:0 0 16px}.rows{display:grid}.rowline{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff0b;color:#aab3ce;font-size:12px}.rowline strong{color:white}.notice{margin-top:14px;padding:12px;border:1px solid #8d74ff38;background:#8d74ff0d;color:#b9b2d6;border-radius:12px;font-size:11px}.brawlers{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.brawler{background:#0c1020;border:1px solid #ffffff12;border-radius:12px;padding:11px;display:flex;justify-content:space-between;gap:8px;font-size:11px;transition:.2s}.brawler:hover{transform:translateX(3px);border-color:#8f78ff77}.brawler strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brawler span{color:#f3c96b;white-space:nowrap;font-weight:800}.footer{border-top:1px solid var(--line);padding:25px 0 34px;text-align:center;color:#65708d;font-size:10px}.footer b{color:#a995ff}
-@media(max-width:760px){.shell{width:calc(100% - 26px)}.hero{padding:55px 0 28px}h1{letter-spacing:-2px}.features{grid-template-columns:1fr;max-width:480px}.feature{display:flex;align-items:center;gap:14px;padding:16px}.ico{width:43px;flex:0 0 43px}.feature b{margin:0 0 3px}.stats{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.nav{font-size:9px}}@media(max-width:430px){.search{gap:3px}.search input{font-size:13px;padding:0 5px}.search button{padding:12px 10px;font-size:10px}.profile-head{padding:17px;gap:12px}.avatar{width:60px;height:60px;flex-basis:60px}.player-name{font-size:21px}.brawlers{grid-template-columns:1fr}.stat{padding:15px}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style></head>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap');
+
+:root {
+ --bg:#090507;
+ --panel:#160b10;
+ --red:#b51f3c;
+ --hot:#f04462;
+ --muted:#b99da5;
+ --line:rgba(255,125,150,.15);
+ --white:#fff4f6;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ background:
+ radial-gradient(ellipse at 12% 0%,#4a101e 0,transparent 36%),
+ radial-gradient(ellipse at 90% 35%,#2d0b18 0,transparent 34%),
+ linear-gradient(145deg,#090507,#16070d 55%,#080406);
+ color:var(--white);
+ font-family:Manrope,Arial,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ opacity:.16;
+ background-image:
+ linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+ background-size:44px 44px;
+ mask-image:linear-gradient(to bottom,black,transparent 85%);
+ z-index:-1;
+}
+
+a{color:#ff8095;text-decoration:none}
+a:hover{color:white}
+
+.wrap{
+ width:min(1160px,92%);
+ margin:auto;
+}
+
+.topbar{
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:rgba(12,5,8,.78);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
+}
+
+.nav{
+ min-height:76px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
+
+.brand{
+ font:700 19px Unbounded,sans-serif;
+ letter-spacing:-1px;
+}
+
+.brand span{color:var(--hot)}
+
+.navlinks{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+
+.tab{
+ border:1px solid transparent;
+ background:transparent;
+ color:#d6b9c0;
+ padding:11px 16px;
+ border-radius:12px;
+ font:700 13px Manrope;
+ cursor:pointer;
+ transition:.25s;
+}
+
+.tab:hover,.tab.active{
+ background:linear-gradient(135deg,rgba(181,31,60,.32),rgba(240,68,98,.12));
+ border-color:rgba(240,68,98,.35);
+ color:white;
+ box-shadow:0 0 24px rgba(181,31,60,.12);
+}
+
+.hero{
+ padding:84px 0 58px;
+ position:relative;
+}
+
+.hero:after{
+ content:"";
+ position:absolute;
+ width:330px;
+ height:330px;
+ right:2%;
+ top:30px;
+ background:#b51f3c;
+ filter:blur(140px);
+ opacity:.2;
+ z-index:-1;
+}
+
+.eyebrow{
+ display:inline-flex;
+ align-items:center;
+ gap:9px;
+ border:1px solid rgba(240,68,98,.32);
+ background:rgba(181,31,60,.12);
+ padding:8px 13px;
+ border-radius:99px;
+ color:#ff9bab;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1.5px;
+ text-transform:uppercase;
+}
+
+.dot{
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:#ff506e;
+ box-shadow:0 0 12px #ff506e;
+}
+
+.hero h1{
+ font:700 clamp(38px,7vw,76px)/1.08 Unbounded,sans-serif;
+ letter-spacing:-3px;
+ margin:24px 0 18px;
+ max-width:850px;
+}
+
+.hero h1 em{
+ font-style:normal;
+ background:linear-gradient(90deg,#ff9aab,#e32d50 55%,#a91936);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.lead{
+ max-width:650px;
+ color:#c6aeb5;
+ font-size:16px;
+ line-height:1.8;
+}
+
+.hero-actions{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:28px;
+}
+
+.btn{
+ border:0;
+ border-radius:13px;
+ padding:14px 20px;
+ font:800 13px Manrope;
+ cursor:pointer;
+ transition:transform .25s,box-shadow .25s;
+}
+
+.btn:hover{
+ transform:translateY(-3px);
+ box-shadow:0 12px 30px rgba(210,31,67,.24);
+}
+
+.primary{
+ color:white;
+ background:linear-gradient(115deg,#8e142e,#e33454);
+}
+
+.secondary{
+ color:#ffe8ed;
+ background:rgba(255,255,255,.045);
+ border:1px solid var(--line);
+}
+
+.section{
+ padding:45px 0 72px;
+ display:none;
+ animation:rise .55s ease both;
+}
+
+.section.active{display:block}
+
+@keyframes rise{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.section-head{margin-bottom:28px}
+
+.kicker{
+ color:#ff8298;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:2px;
+ text-transform:uppercase;
+}
+
+.section h2{
+ font:700 clamp(27px,4vw,42px) Unbounded,sans-serif;
+ margin:12px 0;
+}
+
+.section-head p{
+ color:var(--muted);
+ line-height:1.8;
+ max-width:720px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+}
+
+.card{
+ background:linear-gradient(145deg,rgba(40,14,23,.92),rgba(18,8,12,.94));
+ border:1px solid var(--line);
+ border-radius:20px;
+ padding:23px;
+ position:relative;
+ overflow:hidden;
+ transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+
+.card:before{
+ content:"";
+ position:absolute;
+ inset:-1px;
+ background:linear-gradient(120deg,transparent,rgba(255,85,117,.07),transparent);
+ transform:translateX(-100%);
+ transition:transform .7s;
+}
+
+.card:hover{
+ transform:translateY(-6px);
+ border-color:rgba(240,68,98,.42);
+ box-shadow:0 18px 45px rgba(0,0,0,.25);
+}
+
+.card:hover:before{transform:translateX(100%)}
+
+.icon{
+ width:44px;
+ height:44px;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(135deg,#7e1730,#d32b4d);
+ font-size:20px;
+ margin-bottom:17px;
+ box-shadow:0 8px 22px #8f173044;
+}
+
+.card h3{margin:0 0 9px;font-size:16px}
+
+.card p{
+ color:#bca5ad;
+ line-height:1.7;
+ font-size:13px;
+ margin:0;
+}
+
+.wide{grid-column:span 2}
+
+.telegram{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:18px;
+ background:linear-gradient(110deg,#501020,#210b13 70%);
+ border:1px solid rgba(255,100,130,.3);
+ border-radius:22px;
+ padding:26px;
+ margin-top:18px;
+}
+
+.telegram strong{
+ font:600 18px Unbounded;
+}
+
+.telegram p{
+ color:#c9aeb6;
+ font-size:13px;
+ margin:8px 0 0;
+}
+
+.faq{
+ display:grid;
+ gap:12px;
+ max-width:850px;
+}
+
+.faq-item{
+ border:1px solid var(--line);
+ background:rgba(25,10,16,.82);
+ border-radius:16px;
+ overflow:hidden;
+}
+
+.faq-q{
+ width:100%;
+ text-align:left;
+ background:none;
+ color:white;
+ border:0;
+ padding:20px 22px;
+ font:800 14px Manrope;
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ cursor:pointer;
+}
+
+.faq-q span:last-child{
+ color:#ff7e96;
+ font-size:20px;
+ transition:transform .25s;
+}
+
+.faq-a{
+ max-height:0;
+ overflow:hidden;
+ transition:max-height .35s ease;
+}
+
+.faq-a p{
+ padding:0 22px 20px;
+ margin:0;
+ color:#c2aab2;
+ font-size:13px;
+ line-height:1.8;
+}
+
+.faq-item.open .faq-a{max-height:180px}
+.faq-item.open .faq-q span:last-child{transform:rotate(45deg)}
+
+.lookup{
+ max-width:850px;
+ background:linear-gradient(145deg,rgba(44,13,24,.95),rgba(17,7,11,.98));
+ border:1px solid rgba(240,68,98,.25);
+ border-radius:24px;
+ padding:clamp(20px,4vw,34px);
+ box-shadow:0 25px 80px #0005;
+}
+
+.lookup label{
+ display:block;
+ color:#d9bdc5;
+ font-size:12px;
+ font-weight:800;
+ margin-bottom:10px;
+}
+
+.searchrow{
+ display:flex;
+ gap:10px;
+}
+
+.searchrow input{
+ flex:1;
+ min-width:0;
+ background:#0d0609;
+ border:1px solid rgba(255,120,145,.22);
+ outline:none;
+ color:white;
+ border-radius:13px;
+ padding:15px 16px;
+ font:600 14px Manrope;
+ transition:.2s;
+}
+
+.searchrow input:focus{
+ border-color:#ef4765;
+ box-shadow:0 0 0 3px #ef47651c;
+}
+
+.hint{
+ font-size:11px;
+ color:#947b84;
+ margin-top:10px;
+}
+
+.status{
+ margin-top:18px;
+ color:#ff9bad;
+ font-size:13px;
+ min-height:20px;
+}
+
+.loader{
+ width:22px;
+ height:22px;
+ border:2px solid #713044;
+ border-top-color:#ff6b85;
+ border-radius:50%;
+ display:inline-block;
+ animation:spin .7s linear infinite;
+ vertical-align:middle;
+ margin-right:8px;
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.profile{
+ display:none;
+ margin-top:22px;
+ animation:rise .4s ease;
+}
+
+.profile.show{display:block}
+
+.profile-top{
+ display:flex;
+ align-items:center;
+ gap:17px;
+ flex-wrap:wrap;
+ padding:20px;
+ border-radius:18px;
+ background:linear-gradient(100deg,#64172c,#28101a);
+}
+
+.avatar{
+ width:58px;
+ height:58px;
+ border-radius:18px;
+ background:#16080e;
+ border:1px solid #ff708c66;
+ display:grid;
+ place-items:center;
+ font-size:25px;
+}
+
+.profile-top h3{
+ font:600 20px Unbounded;
+ margin:0 0 5px;
+}
+
+.profile-top small{color:#e5b9c4}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+ margin-top:12px;
+}
+
+.stat{
+ padding:17px;
+ background:#12080d;
+ border:1px solid var(--line);
+ border-radius:14px;
+}
+
+.stat span{
+ display:block;
+ color:#a98e98;
+ font-size:10px;
+ text-transform:uppercase;
+ letter-spacing:1px;
+ font-weight:800;
+}
+
+.stat strong{
+ display:block;
+ margin-top:8px;
+ font-size:21px;
+}
+
+.details{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+ margin-top:12px;
+}
+
+.detail{
+ padding:14px 16px;
+ border-radius:13px;
+ background:#1a0b12;
+ color:#cbb3bc;
+ font-size:12px;
+}
+
+.detail b{color:white;float:right}
+
+.brawlers{margin-top:18px}
+
+.brawlers h4{
+ font:600 15px Unbounded;
+}
+
+.brawler-list{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:8px;
+}
+
+.brawler{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:11px 13px;
+ background:#190a11;
+ border:1px solid var(--line);
+ border-radius:11px;
+ font-size:12px;
+}
+
+.brawler span{color:#ff9bab}
+
+footer{
+ border-top:1px solid var(--line);
+ padding:28px 0;
+ color:#8e737d;
+ font-size:11px;
+}
+
+.foot{
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
+.reveal{
+ opacity:0;
+ transform:translateY(22px);
+ transition:opacity .7s,transform .7s;
+}
+
+.reveal.visible{
+ opacity:1;
+ transform:none;
+}
+
+@media(max-width:760px){
+ .nav{
+  min-height:70px;
+  padding:13px 0;
+  align-items:flex-start;
+  flex-direction:column;
+ }
+ .navlinks{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+ }
+ .tab{padding:10px 5px;font-size:11px}
+ .hero{padding:58px 0 35px}
+ .hero h1{letter-spacing:-2px}
+ .grid{grid-template-columns:1fr}
+ .wide{grid-column:auto}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .details,.brawler-list{grid-template-columns:1fr}
+ .searchrow{flex-direction:column}
+ .searchrow .btn{width:100%}
+ .telegram{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
 <body>
-<header class="shell top"><div class="brand"><div class="logo">✦</div><span>drowk1o <em>stats</em></span></div><div class="nav"><i class="dot"></i>PLAYER TRACKER</div></header>
-<main class="shell">
-<section class="hero"><div class="eyebrow">YOUR BRAWL STARS PROFILE</div><h1>Твоя игра.<br><span class="gradient">Твоя статистика.</span></h1><p class="copy">Открой свой профиль Brawl Stars и посмотри на трофеи, победы и коллекцию бойцов в одном месте.</p>
-<form class="search" id="searchForm"><span style="display:grid;place-items:center;width:35px;color:#929bb7;font-size:22px">⌕</span><input id="tagInput" autocomplete="off" spellcheck="false" placeholder="Тег игрока · #ABC123" aria-label="Тег игрока"><button id="searchBtn" type="submit">НАЙТИ ПРОФИЛЬ ↗</button></form>
-<div class="hint">Тег находится в игровом профиле под ником. Символ # можно не вводить.</div><div class="error" id="error" role="alert"></div><div class="loading" id="loading"><span class="spinner"></span>Загружаем профиль игрока…</div><div class="pills"><span>🏆 Трофеи</span><span>⚔️ Победы</span><span>⭐ Бойцы</span><span>⚡ Опыт</span></div></section>
-<section class="section"><div class="features" id="empty">
-<article class="feature"><div class="ico">🏆</div><div><b>Трофеи и рекорды</b><small>Текущий результат и лучший показатель игрока.</small></div></article>
-<article class="feature"><div class="ico">⚔️</div><div><b>История побед</b><small>Победы в одиночку, парах и режимах 3 на 3.</small></div></article>
-<article class="feature"><div class="ico">⭐</div><div><b>Коллекция бойцов</b><small>Список бойцов и их трофеи.</small></div></article></div>
-<div class="profile" id="profile"><div class="profile-head"><div class="avatar">⚡</div><div><div class="player-name" id="pName">Игрок</div><div class="tag" id="pTag">#TAG</div><div class="club" id="pClub"></div></div></div>
-<div class="stats">
-<article class="stat"><div class="label">ТРОФЕИ</div><div class="value" id="trophies">—</div><div class="sub">Текущий результат</div></article>
-<article class="stat"><div class="label">РЕКОРД ТРОФЕЕВ</div><div class="value" id="highest">—</div><div class="sub">Максимум за всё время</div></article>
-<article class="stat"><div class="label">БОЙЦЫ</div><div class="value" id="brawlerCount">—</div><div class="sub">В коллекции</div></article>
-<article class="stat"><div class="label">УРОВЕНЬ ОПЫТА</div><div class="value" id="level">—</div><div class="sub" id="xp">Опыт</div></article></div>
-<div class="columns"><section class="panel"><h2>◈ Статистика побед</h2><div class="rows">
-<div class="rowline"><span>Победы 3 на 3</span><strong id="teamWins">—</strong></div><div class="rowline"><span>Одиночные победы</span><strong id="soloWins">—</strong></div><div class="rowline"><span>Победы в парах</span><strong id="duoWins">—</strong></div><div class="rowline"><span>Квалификация чемпионата</span><strong id="qualified">—</strong></div></div><div class="notice" id="createdNotice">ⓘ Дата создания аккаунта не предоставляется API. Мы не будем придумывать её.</div></section>
-<section class="panel"><h2>✦ Топ бойцов по трофеям</h2><div class="brawlers" id="brawlers"></div></section></div></div></section></main>
-<footer class="footer"><div class="shell"><b>drowk1o stats</b> · Неофициальный фан-проект. Не связан с Supercell.</div></footer>
+
+<header class="topbar">
+ <div class="wrap nav">
+  <div class="brand">drowk1o <span>stats</span></div>
+  <nav class="navlinks">
+   <button class="tab active" data-tab="about">О сайте</button>
+   <button class="tab" data-tab="faq">Вопросы</button>
+   <button class="tab" data-tab="lookup">Аккаунты</button>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+ <div class="eyebrow">
+  <i class="dot"></i>
+  BRAWL STARS PROFILE TRACKER
+ </div>
+
+ <h1>Твоя статистика.<br><em>Без лишнего.</em></h1>
+
+ <p class="lead">
+  drowk1o stats — удобное место, чтобы посмотреть информацию об аккаунте Brawl Stars.
+  Введи игровой тег и изучи трофеи, победы, уровень и список бойцов.
+ </p>
+
+ <div class="hero-actions">
+  <button class="btn primary" onclick="showTab('lookup')">
+   Проверить аккаунт ↗
+  </button>
+  <button class="btn secondary" onclick="showTab('about')">
+   Узнать о сайте
+  </button>
+ </div>
+</section>
+
+<!-- ВКЛАДКА 1: О САЙТЕ -->
+
+<section id="about" class="section active">
+
+ <div class="section-head">
+  <div class="kicker">01 / О проекте</div>
+  <h2>Что такое drowk1o stats?</h2>
+  <p>
+   Это фанатский сайт для просмотра открытой игровой статистики Brawl Stars.
+   Мы хотим сделать поиск профиля простым, быстрым и приятным —
+   без перегруженного интерфейса.
+  </p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card reveal">
+   <div class="icon">🔎</div>
+   <h3>Поиск профиля</h3>
+   <p>Введи тег игрока, чтобы получить доступную информацию о его игровом профиле.</p>
+  </article>
+
+  <article class="card reveal">
+   <div class="icon">📊</div>
+   <h3>Статистика</h3>
+   <p>Трофеи, рекорд, победы, уровень опыта, клуб и другие доступные данные.</p>
+  </article>
+
+  <article class="card reveal">
+   <div class="icon">⚡</div>
+   <h3>Простой интерфейс</h3>
+   <p>Три понятные вкладки, адаптация под телефон и плавные анимации.</p>
+  </article>
+
+  <article class="card wide reveal">
+   <div class="icon">🛡️</div>
+   <h3>Важно знать</h3>
+   <p>
+    drowk1o stats — независимый фанатский проект.
+    Он не связан с Supercell и не является официальным сервисом Brawl Stars.
+    Данные зависят от доступности API и могут обновляться с задержкой.
+    Мы не запрашиваем пароль от Supercell ID.
+   </p>
+  </article>
+
+  <article class="card reveal">
+   <div class="icon">🎮</div>
+   <h3>Для игроков</h3>
+   <p>Сайт создан для тех, кому интересно следить за своими результатами и профилями друзей.</p>
+  </article>
+
+ </div>
+
+ <div class="telegram reveal">
+  <div>
+   <strong>Наш Telegram-канал</strong>
+   <p>Новости, обновления сайта и другая информация.</p>
+  </div>
+
+  <a class="btn primary"
+     href="https://t.me/drowk1opilko"
+     target="_blank"
+     rel="noopener">
+   Перейти в канал ↗
+  </a>
+ </div>
+
+ <div class="section-head" style="margin-top:58px">
+  <div class="kicker">Как пользоваться</div>
+  <h2>Три простых шага</h2>
+ </div>
+
+ <div class="grid">
+
+  <article class="card reveal">
+   <div class="icon">1</div>
+   <h3>Открой вкладку «Аккаунты»</h3>
+   <p>Нажми на соответствующую кнопку в верхней панели или на кнопку в начале страницы.</p>
+  </article>
+
+  <article class="card reveal">
+   <div class="icon">2</div>
+   <h3>Введи тег</h3>
+   <p>Укажи тег игрока с символом # или без него. Например: #2PP.</p>
+  </article>
+
+  <article class="card reveal">
+   <div class="icon">3</div>
+   <h3>Изучи профиль</h3>
+   <p>После загрузки на экране появятся доступные данные аккаунта.</p>
+  </article>
+
+ </div>
+</section>
+
+<!-- ВКЛАДКА 2: ВОПРОСЫ -->
+
+<section id="faq" class="section">
+
+ <div class="section-head">
+  <div class="kicker">02 / Помощь</div>
+  <h2>Ответы на вопросы</h2>
+  <p>Коротко ответили на то, что может быть непонятно при использовании сайта.</p>
+ </div>
+
+ <div class="faq">
+
+  <div class="faq-item">
+   <button class="faq-q">
+    <span>Где найти тег своего аккаунта?</span><span>＋</span>
+   </button>
+   <div class="faq-a">
+    <p>Открой Brawl Stars, нажми на свой профиль. Тег игрока отображается под игровым именем и начинается с символа #.</p>
+   </div>
+  </div>
+
+  <div class="faq-item">
+   <button class="faq-q">
+    <span>Нужно ли вводить пароль?</span><span>＋</span>
+   </button>
+   <div class="faq-a">
+    <p>Нет. Для поиска нужен только игровой тег. Никогда не вводи на сторонних сайтах пароль от Supercell ID или коды подтверждения.</p>
+   </div>
+  </div>
+
+  <div class="faq-item">
+   <button class="faq-q">
+    <span>Почему аккаунт не найден?</span><span>＋</span>
+   </button>
+   <div class="faq-a">
+    <p>Проверь правильность тега и попробуй ещё раз. Ошибка также может возникать из-за временной недоступности API или ограничений доступа.</p>
+   </div>
+  </div>
+
+  <div class="faq-item">
+   <button class="faq-q">
+    <span>Почему статистика может отличаться?</span><span>＋</span>
+   </button>
+   <div class="faq-a">
+    <p>Данные могут обновляться не мгновенно. Кроме того, разные источники статистики могут показывать разный набор сведений.</p>
+   </div>
+  </div>
+
+  <div class="faq-item">
+   <button class="faq-q">
+    <span>Это официальный сайт Supercell?</span><span>＋</span>
+   </button>
+   <div class="faq-a">
+    <p>Нет. Это независимый фанатский проект, не связанный с Supercell. Brawl Stars и связанные обозначения принадлежат их правообладателям.</p>
+   </div>
+  </div>
+
+  <div class="faq-item">
+   <button class="faq-q">
+    <span>Можно ли посмотреть чужой аккаунт?</span><span>＋</span>
+   </button>
+   <div class="faq-a">
+    <p>Можно искать любой профиль, если его данные доступны через используемый источник статистики и тег введён правильно.</p>
+   </div>
+  </div>
+
+  <div class="faq-item">
+   <button class="faq-q">
+    <span>Что делать, если сайт не загружается?</span><span>＋</span>
+   </button>
+   <div class="faq-a">
+    <p>Обнови страницу и попробуй позже. Если проблема сохраняется, проверь статус сайта и сообщения в нашем Telegram-канале.</p>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- ВКЛАДКА 3: АККАУНТЫ -->
+
+<section id="lookup" class="section">
+
+ <div class="section-head">
+  <div class="kicker">03 / Поиск игрока</div>
+  <h2>Информация об аккаунте</h2>
+  <p>Введи тег Brawl Stars. Можно указать его как с #, так и без символа.</p>
+ </div>
+
+ <div class="lookup">
+
+  <label for="tag">ТЕГ ИГРОКА</label>
+
+  <div class="searchrow">
+   <input
+    id="tag"
+    maxlength="20"
+    placeholder="Например, #2PP"
+    autocomplete="off"
+   >
+
+   <button id="searchBtn" class="btn primary">
+    Найти аккаунт ↗
+   </button>
+  </div>
+
+  <div class="hint">
+   Пример формата: #2PP или 2PP.
+   Не вводи пароль или данные Supercell ID.
+  </div>
+
+  <div class="status" id="status" role="status"></div>
+
+  <div class="profile" id="profile"></div>
+
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap foot">
+  <span>© 2026 drowk1o stats · Фанатский проект</span>
+  <span>
+   Не связан с Supercell ·
+   <a href="https://t.me/drowk1opilko" target="_blank">Telegram</a>
+  </span>
+ </div>
+</footer>
+
 <script>
-const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString('ru-RU');
-function showError(msg){$('error').textContent=msg;$('error').style.display='block'}
-$('searchForm').addEventListener('submit',async e=>{e.preventDefault();$('error').style.display='none';let tag=$('tagInput').value.trim().replace(/^#/,'').toUpperCase().replace(/O/g,'0');if(!tag)return showError('Введи тег игрока.');if(!/^[0289PYLQGRJCUV]+$/.test(tag))return showError('Проверь тег игрока.');
-$('searchBtn').disabled=true;$('searchBtn').textContent='ЗАГРУЗКА…';$('loading').style.display='block';$('profile').style.display='none';
-try{const res=await fetch('/api/player/'+encodeURIComponent(tag));const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.message||'Игрок не найден или API временно недоступен.');render(data)}catch(err){showError(err.message||'Не удалось загрузить профиль.')}finally{$('searchBtn').disabled=false;$('searchBtn').textContent='НАЙТИ ПРОФИЛЬ ↗';$('loading').style.display='none'}});
-function render(p){$('pName').textContent=p.name||'Без имени';$('pTag').textContent='#'+(p.tag||'');$('pClub').textContent=p.club?.name?'♛ '+p.club.name:'Без клуба';$('trophies').textContent=fmt(p.trophies);$('highest').textContent=fmt(p.highestTrophies);$('brawlerCount').textContent=fmt(p.brawlers?.length||0);$('level').textContent=fmt(p.expLevel);$('xp').textContent=fmt(p.expPoints)+' опыта';$('teamWins').textContent=fmt(p['3vs3Victories']);$('soloWins').textContent=fmt(p.soloVictories);$('duoWins').textContent=fmt(p.duoVictories);$('qualified').textContent=p.isQualifiedFromChampionshipChallenge?'Да':'Нет';const bs=[...(p.brawlers||[])].sort((a,b)=>(b.trophies||0)-(a.trophies||0)).slice(0,12);$('brawlers').innerHTML=bs.length?bs.map(b=>`<div class="brawler"><strong>${escapeHtml(b.name||'Боец')}</strong><span>🏆 ${fmt(b.trophies)}</span></div>`).join(''):'<div class="rowline">Нет данных о бойцах</div>';$('empty').style.display='none';$('profile').style.display='block';$('profile').scrollIntoView({behavior:'smooth',block:'start'})}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-</script></body></html>
+
+// ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
+
+const tabs=[...document.querySelectorAll('.tab')];
+
+function showTab(id){
+ document.querySelectorAll('.section').forEach(s=>{
+  s.classList.toggle('active',s.id===id);
+ });
+
+ tabs.forEach(t=>{
+  t.classList.toggle('active',t.dataset.tab===id);
+ });
+
+ document.querySelector('.hero').style.display=
+  id==='about'?'block':'none';
+
+ window.scrollTo({top:0,behavior:'smooth'});
+
+ setTimeout(observeReveals,80);
+}
+
+tabs.forEach(t=>{
+ t.addEventListener('click',()=>showTab(t.dataset.tab));
+});
+
+
+// РАСКРЫВАЮЩИЕСЯ ВОПРОСЫ
+
+document.querySelectorAll('.faq-q').forEach(q=>{
+ q.addEventListener('click',()=>{
+  q.parentElement.classList.toggle('open');
+ });
+});
+
+
+// АНИМАЦИИ ПРИ ПРОКРУТКЕ
+
+function observeReveals(){
+ const els=document.querySelectorAll('.reveal:not(.visible)');
+
+ const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+   if(e.isIntersecting){
+    e.target.classList.add('visible');
+    io.unobserve(e.target);
+   }
+  });
+ },{threshold:.08});
+
+ els.forEach(e=>io.observe(e));
+}
+
+observeReveals();
+
+
+// ПОИСК ИГРОКА
+
+const $=id=>document.getElementById(id);
+
+function esc(v){
+ return String(v??'—').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
+}
+
+function num(v){
+ return Number(v||0).toLocaleString('ru-RU');
+}
+
+function stat(label,value){
+ return `
+ <div class="stat">
+  <span>${label}</span>
+  <strong>${esc(num(value))}</strong>
+ </div>`;
+}
+
+async function searchPlayer(){
+
+ const raw=$('tag').value.trim()
+  .replace(/^#/,'')
+  .toUpperCase();
+
+ const status=$('status');
+ const profile=$('profile');
+ const btn=$('searchBtn');
+
+ profile.classList.remove('show');
+ profile.innerHTML='';
+
+ if(!raw){
+  status.textContent='Введи тег игрока.';
+  return;
+ }
+
+ if(!/^[0289PYLQGRJCUV]+$/.test(raw)){
+  status.textContent='Проверь тег: используй буквы и цифры игрового тега.';
+  return;
+ }
+
+ status.innerHTML='<span class="loader"></span>Ищем аккаунт...';
+
+ btn.disabled=true;
+ btn.textContent='Загрузка...';
+
+ try{
+
+  const response=await fetch(
+   '/api/player/'+encodeURIComponent(raw)
+  );
+
+  const data=await response.json().catch(()=>({}));
+
+  if(!response.ok){
+   throw new Error(
+    data.message||
+    'Не удалось получить данные. Проверь тег или попробуй позже.'
+   );
+  }
+
+  const club=data.club?.name||'Не состоит в клубе';
+
+  const wins3=
+   data['3vs3Victories']??
+   data['3vs3_victories']??0;
+
+  const solo=
+   data.soloVictories??
+   data.solo_victories??0;
+
+  const duo=
+   data.duoVictories??
+   data.duo_victories??0;
+
+  const brawlers=Array.isArray(data.brawlers)
+   ?[...data.brawlers].sort(
+     (a,b)=>(b.trophies||0)-(a.trophies||0)
+    )
+   :[];
+
+  profile.innerHTML=`
+
+   <div class="profile-top">
+    <div class="avatar">🎮</div>
+
+    <div>
+     <h3>${esc(data.name||'Игрок')}</h3>
+     <small>
+      ${esc(data.tag||('#'+raw))} · ${esc(club)}
+     </small>
+    </div>
+   </div>
+
+   <div class="stats">
+    ${stat('Трофеи',data.trophies)}
+    ${stat('Рекорд',data.highestTrophies)}
+    ${stat('Уровень',data.expLevel)}
+    ${stat('Бойцы',brawlers.length)}
+   </div>
+
+   <div class="details">
+    <div class="detail">
+     Победы 3 на 3 <b>${num(wins3)}</b>
+    </div>
+
+    <div class="detail">
+     Одиночные победы <b>${num(solo)}</b>
+    </div>
+
+    <div class="detail">
