@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d16">
+<title>drowk1o stats — Brawl Stars profile</title>
+<style>
+:root{--bg:#090b13;--panel:#111522;--panel2:#171d2e;--line:#252d43;--muted:#8993ad;--text:#f4f6ff;--purple:#9b72ff;--blue:#5aa9ff;--green:#57d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b1640 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#102b45 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.5px;font-size:20px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;box-shadow:0 7px 25px #805cff44}.logo span{font-size:20px}
+.pill{font-size:11px;color:#a7f0d0;border:1px solid #57d6a055;background:#57d6a012;padding:6px 10px;border-radius:99px;letter-spacing:1px}
+.hero{text-align:center;padding:62px 0 34px}.eyebrow{color:#b49bff;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:14px 0 12px;letter-spacing:-2px}.gradient{background:linear-gradient(90deg,#b28cff,#69baff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0 auto 28px;max-width:560px}
+.search{display:flex;gap:10px;padding:8px;background:#111522;border:1px solid #303952;border-radius:16px;max-width:590px;margin:auto;box-shadow:0 20px 60px #0007}.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:0 12px;font-size:16px}.search input::placeholder{color:#69738c}.search button{border:0;border-radius:11px;padding:13px 20px;background:linear-gradient(120deg,#9168f7,#558eff);color:white;font-weight:800;cursor:pointer}.search button:disabled{opacity:.55;cursor:wait}
+.hint{font-size:12px;color:#717d98;margin-top:12px}.error{max-width:590px;margin:14px auto 0;color:#ff9dba;background:#ff477514;border:1px solid #ff477533;border-radius:10px;padding:10px 14px;display:none;text-align:left}
+.content{padding:24px 0 70px}.empty{max-width:700px;margin:24px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.feature,.card{background:linear-gradient(145deg,#151b2b,#101522);border:1px solid var(--line);border-radius:18px;padding:18px}.feature .ico{font-size:23px}.feature b{display:block;margin:9px 0 3px}.feature small{color:var(--muted)}
+.profile{display:none}.profile-head{display:flex;align-items:center;gap:18px;padding:22px;background:linear-gradient(115deg,#1b2040,#131b2a);border:1px solid #343657;border-radius:20px;margin-bottom:16px}.avatar{width:76px;height:76px;flex:0 0 76px;border-radius:22px;background:linear-gradient(135deg,#9a72ff,#55aaff);display:grid;place-items:center;font-size:35px;box-shadow:0 8px 30px #795bff44}.player-name{font-size:25px;font-weight:900;line-height:1.2}.tag{color:#a5afc8;font-size:13px;margin-top:4px}.club{color:#b9a5ff;font-size:13px;margin-top:7px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:26px;font-weight:900;margin-top:5px;letter-spacing:-.5px}.stat .sub{font-size:11px;color:#75809a;margin-top:3px}
+.columns{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.card h2{font-size:15px;margin:0 0 15px}.rows{display:grid;gap:13px}.rowline{display:flex;justify-content:space-between;gap:15px;color:#aeb8cf;font-size:13px}.rowline strong{color:white;font-weight:750;text-align:right}.notice{margin-top:14px;padding:12px 14px;border:1px solid #8d74ff38;background:#8d74ff0d;color:#bdb4df;border-radius:12px;font-size:12px}
+.brawlers{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.brawler{background:#0c101b;border:1px solid #222b40;border-radius:12px;padding:10px;display:flex;justify-content:space-between;gap:8px;font-size:12px}.brawler strong{color:#fff}.footer{padding:25px 0 35px;text-align:center;color:#606b84;font-size:11px;border-top:1px solid #ffffff10}.footer a{color:#9d88e8;text-decoration:none}
+.loading{display:none;color:#aeb8cf;margin-top:14px;font-size:13px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.empty{grid-template-columns:1fr}.hero{padding-top:48px}.profile-head{align-items:flex-start}.player-name{font-size:21px}}
+@media(max-width:420px){.search{flex-direction:column}.search input{padding:12px}.search button{width:100%}.stat .value{font-size:23px}.brawlers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="wrap top"><div class="brand"><div class="logo"><span>✦</span></div>drowk1o <span class="gradient">stats</span></div><div class="pill">BRAWL STARS TRACKER</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">YOUR BRAWL STARS PROFILE</div>
+<h1>Узнай свою <span class="gradient">историю</span></h1>
+<p>Введи тег игрока и открой подробную статистику своего аккаунта Brawl Stars.</p>
+<form class="search" id="searchForm"><input id="tagInput" autocomplete="off" spellcheck="false" placeholder="#ABC123" aria-label="Тег игрока"><button id="searchBtn" type="submit">НАЙТИ ИГРОКА ↗</button></form>
+<div class="hint">Тег можно найти в игровом профиле под ником. Символ # можно не вводить.</div>
+<div class="error" id="error"></div><div class="loading" id="loading">Ищем профиль…</div>
+</section>
+<section class="content">
+<div class="empty" id="empty">
+<div class="feature"><div class="ico">🏆</div><b>Трофеи и рекорды</b><small>Текущие и максимальные трофеи игрока.</small></div>
+<div class="feature"><div class="ico">⚔️</div><b>Победы</b><small>Победы в одиночку, парах и 3 на 3.</small></div>
+<div class="feature"><div class="ico">⭐</div><b>Коллекция бойцов</b><small>Количество бойцов и их прогресс.</small></div>
+</div>
+<div class="profile" id="profile">
+<div class="profile-head"><div class="avatar">⚡</div><div><div class="player-name" id="pName">Игрок</div><div class="tag" id="pTag">#TAG</div><div class="club" id="pClub"></div></div></div>
+<div class="stats">
+<div class="stat"><div class="label">ТРОФЕИ</div><div class="value" id="trophies">—</div><div class="sub">Текущий результат</div></div>
+<div class="stat"><div class="label">РЕКОРД ТРОФЕЕВ</div><div class="value" id="highest">—</div><div class="sub">Максимум за всё время</div></div>
+<div class="stat"><div class="label">БОЙЦЫ</div><div class="value" id="brawlerCount">—</div><div class="sub">В коллекции</div></div>
+<div class="stat"><div class="label">УРОВЕНЬ ОПЫТА</div><div class="value" id="level">—</div><div class="sub" id="xp">Опыт</div></div>
+</div>
+<div class="columns">
+<div class="card"><h2>📊 Статистика побед</h2><div class="rows">
+<div class="rowline"><span>Победы 3 на 3</span><strong id="teamWins">—</strong></div>
+<div class="rowline"><span>Одиночные победы</span><strong id="soloWins">—</strong></div>
+<div class="rowline"><span>Победы в парах</span><strong id="duoWins">—</strong></div>
+<div class="rowline"><span>Квалификация чемпионата</span><strong id="qualified">—</strong></div>
+</div><div class="notice" id="createdNotice">📅 Дата создания аккаунта не предоставляется официальным API. Мы не будем придумывать её.</div></div>
+<div class="card"><h2>⭐ Бойцы игрока</h2><div class="brawlers" id="brawlers"></div></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">drowk1o stats · Неофициальный фан-проект. Не связан с Supercell. Данные профиля предоставляются Brawl Stars API.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString('ru-RU');
+function showError(msg){$('error').textContent=msg;$('error').style.display='block'}
+$('searchForm').addEventListener('submit',async e=>{
+ e.preventDefault();$('error').style.display='none';
+ let tag=$('tagInput').value.trim().replace(/^#/,'').toUpperCase().replace(/O/g,'0');
+ if(!tag){showError('Введи тег игрока.');return}
+ if(!/^[0289PYLQGRJCUV]+$/.test(tag)){showError('Проверь тег: используй символы из игрового тега Brawl Stars.');return}
+ $('searchBtn').disabled=true;$('loading').style.display='block';$('profile').style.display='none';
+ try{
+  const res=await fetch('/api/player/'+encodeURIComponent(tag));
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(data.message||'Игрок не найден или API временно недоступен.');
+  render(data);
+ }catch(err){showError(err.message||'Не удалось загрузить профиль.')}
+ finally{$('searchBtn').disabled=false;$('loading').style.display='none'}
+});
+function render(p){
+ $('pName').textContent=p.name||'Без имени';$('pTag').textContent='#'+(p.tag||'');
+ $('pClub').textContent=p.club?.name?'♛ '+p.club.name:'Без клуба';
+ $('trophies').textContent=fmt(p.trophies);$('highest').textContent=fmt(p.highestTrophies);
+ $('brawlerCount').textContent=fmt(p.brawlers?.length||0);$('level').textContent=fmt(p.expLevel);
+ $('xp').textContent=fmt(p.expPoints)+' опыта';
+ $('teamWins').textContent=fmt(p['3vs3Victories']);$('soloWins').textContent=fmt(p.soloVictories);
+ $('duoWins').textContent=fmt(p.duoVictories);
+ $('qualified').textContent=p.isQualifiedFromChampionshipChallenge?'Да':'Нет';
+ const bs=[...(p.brawlers||[])].sort((a,b)=>(b.trophies||0)-(a.trophies||0)).slice(0,12);
+ $('brawlers').innerHTML=bs.length?bs.map(b=>`<div class="brawler"><strong>${escapeHtml(b.name||'Боец')}</strong><span>🏆 ${fmt(b.trophies)}</span></div>`).join(''):'<div class="rowline">Нет данных о бойцах</div>';
+ $('empty').style.display='none';$('profile').style.display='block';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+</body></html>
