@@ -3,212 +3,177 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#13050a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100408">
 <title>drowk1o stats</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg:#100408;
-  --panel:#1d0a11;
-  --panel2:#290d18;
-  --red:#e52d50;
-  --red2:#a90e31;
-  --text:#fff1f4;
-  --muted:#b99da5;
-  --line:rgba(255,255,255,.09);
-}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  background:
-    radial-gradient(ellipse at 10% 0%,#541326 0,transparent 38%),
-    radial-gradient(ellipse at 100% 40%,#350b19 0,transparent 35%),
-    var(--bg);
-  color:var(--text);
-  font-family:Manrope,sans-serif;
-  min-height:100vh;
+ background:radial-gradient(ellipse at top,#541326,transparent 55%),#100408;
+ color:#fff1f4;font-family:Arial,sans-serif;min-height:100vh
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
-.container{width:min(1150px,93%);margin:auto}
+.container{width:93%;max-width:1150px;margin:auto}
 header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(16,4,8,.95);
-  backdrop-filter:blur(15px);
-  border-bottom:1px solid var(--line);
+ position:sticky;top:0;z-index:50;
+ background:rgba(16,4,8,.97);
+ border-bottom:1px solid #ffffff18
 }
 .nav{
-  min-height:76px;display:flex;align-items:center;
-  justify-content:space-between;gap:15px;flex-wrap:wrap;
-  padding:12px 0;
+ display:flex;align-items:center;justify-content:space-between;
+ flex-wrap:wrap;gap:15px;padding:17px 0
 }
-.logo{font:800 19px Unbounded,sans-serif;white-space:nowrap}
-.logo span{color:var(--red)}
+.logo{font-size:21px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#ed3659}
 .navlinks{display:flex;gap:7px;flex-wrap:wrap}
 .navbtn{
-  background:transparent;border:1px solid transparent;
-  color:var(--muted);padding:11px 13px;border-radius:11px;
-  font-size:12px;font-weight:800;transition:.2s;
+ background:transparent;border:1px solid transparent;
+ color:#b99da5;padding:11px 13px;border-radius:10px;
+ font-size:12px;font-weight:bold
 }
 .navbtn.active,.navbtn:hover{
-  color:white;background:#e52d5020;border-color:#e52d5055;
+ color:white;background:#e52d5025;border-color:#e52d5055
 }
-main{min-height:75vh}
-.hero{padding:75px 0 45px;animation:fade .5s}
+.section{display:none;padding:42px 0 75px;min-height:65vh}
+.section.active{display:block}
+.hero{padding:60px 0 45px}
 .eyebrow{
-  display:inline-block;color:#ff8198;background:#e52d5020;
-  border:1px solid #e52d5055;border-radius:30px;
-  padding:8px 13px;font-size:11px;font-weight:800;
-  letter-spacing:1px;margin-bottom:22px;
+ display:inline-block;color:#ff8198;background:#e52d5020;
+ border:1px solid #e52d5055;border-radius:30px;
+ padding:8px 13px;font-size:11px;font-weight:bold;margin-bottom:22px
 }
-h1,h2,h3{font-family:Unbounded,sans-serif}
-.hero h1{font-size:clamp(30px,6vw,59px);line-height:1.2;margin-bottom:18px}
-.hero h1 span{color:var(--red)}
-.hero p,.muted{color:var(--muted);line-height:1.8}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.2;margin-bottom:18px}
+h1 span{color:#ed3659}
+.hero p,.subheading{color:#b99da5;line-height:1.8}
 .hero p{max-width:650px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.heading{font-size:clamp(24px,4vw,35px);margin-bottom:10px}
+.subheading{margin-bottom:25px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .btn{
-  border:0;border-radius:12px;padding:13px 18px;
-  color:white;background:linear-gradient(135deg,#f04463,#a90e31);
-  font-weight:800;transition:.2s;
+ border:0;border-radius:11px;padding:13px 18px;color:white;
+ background:linear-gradient(135deg,#f04463,#a90e31);
+ font-weight:bold
 }
-.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.btn:disabled{opacity:.5;cursor:wait;transform:none}
-.btn.ghost{background:#ffffff0c;border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.15)}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:#ffffff0c;border:1px solid #ffffff20}
 .btn.small{padding:9px 12px;font-size:12px}
-.section{display:none;padding:42px 0 85px;min-height:65vh}
-.section.active{display:block;animation:fade .3s}
-.heading{font-size:clamp(23px,4vw,35px);margin-bottom:10px}
-.subheading{color:var(--muted);line-height:1.7;margin-bottom:26px}
-.panel{
-  background:linear-gradient(145deg,#2b0e19,#19070e);
-  border:1px solid var(--line);border-radius:18px;padding:22px;
-}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .feature{
-  padding:23px;border:1px solid var(--line);border-radius:17px;
-  background:linear-gradient(145deg,#2b0e19,#19070e);
-  transition:.25s;
+ padding:22px;border:1px solid #ffffff15;border-radius:16px;
+ background:linear-gradient(145deg,#2b0e19,#19070e);
+ transition:transform .2s,border-color .2s
 }
-.feature:hover{transform:translateY(-4px);border-color:#e52d5055}
-.feature-icon{font-size:27px;margin-bottom:15px}
-.feature h3{font-size:14px;margin-bottom:10px}
-.feature p{color:var(--muted);font-size:13px;line-height:1.8}
-.feature .btn{margin-top:15px}
-.section-label{font:700 17px Unbounded,sans-serif;margin:35px 0 15px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.step{padding:20px;background:#ffffff08;border:1px solid var(--line);border-radius:15px}
-.step b{display:block;color:var(--red);font:700 23px Unbounded,sans-serif;margin-bottom:12px}
-.step h3{font-size:12px;margin-bottom:8px}
-.step p{color:var(--muted);font-size:12px;line-height:1.7}
+.feature:hover{transform:translateY(-3px);border-color:#e52d5060}
+.feature-icon{font-size:27px;margin-bottom:14px}
+.feature h3{font-size:15px;margin-bottom:10px}
+.feature p{color:#b99da5;font-size:13px;line-height:1.8}
+.feature .btn{margin-top:14px}
+.section-label{font-size:19px;margin:32px 0 15px}
 .quickstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}
-.quickstat{padding:18px;border:1px solid var(--line);border-radius:15px;background:#ffffff08}
-.quickstat strong{display:block;font:700 22px Unbounded,sans-serif;color:#ff607d}
-.quickstat span{font-size:11px;color:var(--muted)}
+.quickstat{padding:18px;border:1px solid #ffffff15;border-radius:14px;background:#ffffff08}
+.quickstat strong{display:block;font-size:24px;color:#ff607d;margin-bottom:6px}
+.quickstat span{font-size:11px;color:#b99da5}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.step{padding:20px;background:#ffffff08;border:1px solid #ffffff15;border-radius:14px}
+.step b{display:block;color:#ed3659;font-size:25px;margin-bottom:12px}
+.step h3{font-size:13px;margin-bottom:8px}
+.step p{color:#b99da5;font-size:12px;line-height:1.7}
+.panel{
+ background:linear-gradient(145deg,#2b0e19,#19070e);
+ border:1px solid #ffffff15;border-radius:17px;padding:22px
+}
 .searchpanel{max-width:760px}
 .searchrow{display:flex;gap:10px;margin-top:12px}
 input,select{
-  min-width:0;background:#10060b;color:white;
-  border:1px solid #ffffff20;border-radius:11px;
-  padding:14px;outline:none;
+ min-width:0;background:#10060b;color:white;
+ border:1px solid #ffffff25;border-radius:10px;
+ padding:14px;outline:none
 }
-input:focus,select:focus{border-color:var(--red)}
+input:focus,select:focus{border-color:#ed3659}
 .searchrow input{flex:1}
-.status{font-size:13px;color:var(--muted);margin-top:13px;line-height:1.7}
+.status{font-size:13px;color:#b99da5;margin-top:13px;line-height:1.7}
 .profile{display:none;margin-top:22px}
 .profiletop{
-  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
-  padding:23px;background:linear-gradient(120deg,#541326,#230b15);
-  border:1px solid #e52d5040;border-radius:18px;
+ display:flex;align-items:center;gap:15px;flex-wrap:wrap;
+ padding:22px;background:linear-gradient(120deg,#541326,#230b15);
+ border:1px solid #e52d5040;border-radius:17px
 }
 .avatar{
-  width:65px;height:65px;display:grid;place-items:center;
-  border-radius:18px;background:linear-gradient(135deg,#f04463,#790d2b);
-  font-size:30px;
+ width:60px;height:60px;display:flex;align-items:center;
+ justify-content:center;border-radius:16px;
+ background:linear-gradient(135deg,#f04463,#790d2b);font-size:30px
 }
-.playername{font:700 19px Unbounded,sans-serif;overflow-wrap:anywhere}
+.playername{font-size:20px;font-weight:900;overflow-wrap:anywhere}
 .playertag{color:#d5aab5;font-size:13px;margin-top:7px}
 .profileactions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
 .statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
 .stat{
-  padding:17px;border:1px solid var(--line);border-radius:14px;
-  background:#ffffff08;min-width:0;
+ padding:17px;border:1px solid #ffffff15;border-radius:13px;
+ background:#ffffff08;min-width:0
 }
-.stat .label{font-size:11px;color:var(--muted);margin-bottom:9px}
-.stat .value{font:700 20px Unbounded,sans-serif;overflow-wrap:anywhere}
-.stat .hint{font-size:10px;color:#987b84;margin-top:6px}
+.stat .label{font-size:11px;color:#b99da5;margin-bottom:9px}
+.stat .value{font-size:21px;font-weight:900;overflow-wrap:anywhere}
 .subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
 .subtab{
-  background:#ffffff09;border:1px solid var(--line);color:var(--muted);
-  padding:10px 14px;border-radius:10px;font-size:12px;font-weight:800;
+ background:#ffffff09;border:1px solid #ffffff18;color:#b99da5;
+ padding:10px 14px;border-radius:9px;font-size:12px;font-weight:bold
 }
 .subtab.active{background:#e52d5025;color:white;border-color:#e52d5060}
 .profilepage{display:none}
-.profilepage.active{display:block;animation:fade .25s}
+.profilepage.active{display:block}
 .data-list{display:grid;gap:8px}
 .data-row{
-  display:flex;justify-content:space-between;gap:15px;
-  background:#ffffff07;border:1px solid #ffffff08;
-  padding:12px 14px;border-radius:10px;font-size:12px;
+ display:flex;justify-content:space-between;gap:15px;
+ background:#ffffff07;border:1px solid #ffffff08;
+ padding:12px 14px;border-radius:10px;font-size:12px
 }
-.data-row .key{color:var(--muted);overflow-wrap:anywhere}
-.data-row .val{text-align:right;overflow-wrap:anywhere;font-weight:700}
+.data-row .key{color:#b99da5}
+.data-row .val{text-align:right;overflow-wrap:anywhere;font-weight:bold}
 .brawler-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
 .brawler-tools input{flex:1;min-width:150px}
 .brawler-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .brawler-card{
-  background:linear-gradient(145deg,#35101e,#1b0911);
-  border:1px solid var(--line);border-radius:13px;padding:14px;
-  min-width:0;
+ background:linear-gradient(145deg,#35101e,#1b0911);
+ border:1px solid #ffffff15;border-radius:13px;padding:14px;min-width:0
 }
 .brawler-card strong{display:block;font-size:13px;margin-bottom:10px;overflow-wrap:anywhere}
-.brawler-meta{display:grid;gap:5px;color:var(--muted);font-size:11px}
+.brawler-meta{display:grid;gap:5px;color:#b99da5;font-size:11px}
 .brawler-meta span{overflow-wrap:anywhere}
-.badge{
-  display:inline-block;background:#e52d5020;color:#ff91a5;
-  padding:4px 7px;border-radius:7px;font-size:10px;margin-top:9px;
-}
-.clubbox{padding:23px;border:1px solid var(--line);border-radius:16px;background:#ffffff08}
-.clubbox h3{font-size:19px;margin-bottom:10px}
+.clubbox{padding:22px;border:1px solid #ffffff15;border-radius:15px;background:#ffffff08}
+.clubbox h3{font-size:19px;margin-bottom:13px}
+.empty{padding:24px;text-align:center;color:#b99da5;border:1px dashed #ffffff25;border-radius:13px}
 .faq-list{display:grid;gap:10px;max-width:850px}
-.faq-item{border:1px solid var(--line);background:#210b12;border-radius:13px;overflow:hidden}
+.faq-item{border:1px solid #ffffff18;background:#210b12;border-radius:12px;overflow:hidden}
 .faq-q{
-  width:100%;padding:17px;background:none;border:0;color:white;
-  display:flex;justify-content:space-between;text-align:left;gap:12px;
-  font-weight:800;font-size:13px;
+ width:100%;padding:17px;background:none;border:0;color:white;
+ display:flex;justify-content:space-between;text-align:left;gap:12px;
+ font-weight:bold;font-size:13px
 }
-.faq-a{display:none;padding:0 17px 18px;color:var(--muted);font-size:13px;line-height:1.8}
+.faq-a{display:none;padding:0 17px 18px;color:#b99da5;font-size:13px;line-height:1.8}
 .faq-item.open .faq-a{display:block}
-.faq-item.open .arrow{transform:rotate(180deg)}
-.arrow{color:var(--red);transition:.2s}
-details{border:1px solid var(--line);border-radius:12px;padding:14px;background:#ffffff07}
-summary{cursor:pointer;font-weight:800;font-size:13px}
-pre{
-  white-space:pre-wrap;overflow-wrap:anywhere;max-height:500px;
-  overflow:auto;color:#f4cbd4;font-size:11px;line-height:1.6;margin-top:12px;
-}
-.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px}
-footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+.arrow{color:#ed3659}
+details{border:1px solid #ffffff20;border-radius:12px;padding:14px;background:#ffffff07}
+summary{cursor:pointer;font-weight:bold;font-size:13px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:500px;overflow:auto;color:#f4cbd4;font-size:11px;line-height:1.6;margin-top:12px}
+footer{border-top:1px solid #ffffff15;padding:28px 0;text-align:center;color:#b99da5;font-size:12px;line-height:1.8}
 footer b{color:white}
-.hidden{display:none!important}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:750px){
  .nav{align-items:flex-start;flex-direction:column}
- .navlinks{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+ .navlinks{width:100%;overflow-x:auto;flex-wrap:nowrap}
  .navbtn{white-space:nowrap}
- .grid3{grid-template-columns:1fr}
- .steps{grid-template-columns:1fr}
+ .grid3,.steps{grid-template-columns:1fr}
  .statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .brawler-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .searchrow{flex-direction:column}
  .profileactions{margin-left:0}
 }
 @media(max-width:390px){
- .statgrid{grid-template-columns:1fr}
- .brawler-grid{grid-template-columns:1fr}
+ .statgrid,.brawler-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -218,11 +183,11 @@ footer b{color:white}
  <div class="container nav">
   <div class="logo">drowk1o <span>stats</span></div>
   <nav class="navlinks">
-   <button class="navbtn active" data-tab="home">Главная</button>
-   <button class="navbtn" data-tab="search">Поиск</button>
-   <button class="navbtn" data-tab="faq">FAQ</button>
-   <button class="navbtn" data-tab="features">Возможности</button>
-   <button class="navbtn" data-tab="about">О проекте</button>
+   <button type="button" class="navbtn active" data-tab="home">Главная</button>
+   <button type="button" class="navbtn" data-tab="search">Поиск</button>
+   <button type="button" class="navbtn" data-tab="faq">FAQ</button>
+   <button type="button" class="navbtn" data-tab="features">Возможности</button>
+   <button type="button" class="navbtn" data-tab="about">О проекте</button>
   </nav>
  </div>
 </header>
@@ -233,10 +198,10 @@ footer b{color:white}
  <div class="hero">
   <div class="eyebrow">★ BRAWL STARS STATISTICS</div>
   <h1>Твой аккаунт.<br><span>Вся статистика.</span></h1>
-  <p>Изучай профиль Brawl Stars, проверяй достижения, просматривай бойцов и находи интересные подробности своего аккаунта.</p>
+  <p>Изучай профиль Brawl Stars, проверяй достижения, просматривай бойцов и находи подробности своего аккаунта.</p>
   <div class="actions">
-   <button class="btn" data-go="search">Найти игрока →</button>
-   <button class="btn ghost" data-go="features">Все возможности</button>
+   <button type="button" class="btn" data-go="search">Найти игрока →</button>
+   <button type="button" class="btn ghost" data-go="features">Все возможности</button>
   </div>
   <div class="quickstats">
    <div class="quickstat"><strong>01</strong><span>Найди игрока</span></div>
@@ -247,7 +212,6 @@ footer b{color:white}
 
  <h2 class="heading">Что такое drowk1o stats?</h2>
  <p class="subheading">Фанатский проект для изучения статистики игроков Brawl Stars.</p>
-
  <div class="grid">
   <article class="feature"><div class="feature-icon">📊</div><h3>Подробная статистика</h3><p>Кубки, рекорды, победы, уровень и другие доступные данные аккаунта.</p></article>
   <article class="feature"><div class="feature-icon">🏆</div><h3>Коллекция бойцов</h3><p>Просматривай бойцов и их показатели: силу, кубки и ранг, если эти сведения доступны.</p></article>
@@ -261,10 +225,9 @@ footer b{color:white}
   <div class="step"><b>02</b><h3>Введи тег</h3><p>Перейди в поиск и вставь тег в поле.</p></div>
   <div class="step"><b>03</b><h3>Изучи аккаунт</h3><p>Открой обзор, бойцов и дополнительные данные.</p></div>
  </div>
-
  <div class="actions">
-  <button class="btn" data-go="search">Начать поиск</button>
-  <button class="btn ghost" data-go="faq">Посмотреть вопросы</button>
+  <button type="button" class="btn" data-go="search">Начать поиск</button>
+  <button type="button" class="btn ghost" data-go="faq">Посмотреть вопросы</button>
  </div>
 </section>
 
@@ -272,10 +235,10 @@ footer b{color:white}
  <h2 class="heading">Поиск игрока</h2>
  <p class="subheading">Введи тег Brawl Stars, чтобы загрузить профиль.</p>
  <div class="panel searchpanel">
-  <label for="tagInput"><b>Тег игрока</b></label>
+  <b>Тег игрока</b>
   <div class="searchrow">
    <input id="tagInput" placeholder="Например: LGUL00PVY" autocomplete="off">
-   <button class="btn" id="searchBtn">Найти игрока</button>
+   <button type="button" class="btn" id="searchBtn">Найти игрока</button>
   </div>
   <div class="status" id="status">Можно вводить тег с # или без него.</div>
  </div>
@@ -288,18 +251,18 @@ footer b{color:white}
     <div class="playertag" id="playerTag">#TAG</div>
    </div>
    <div class="profileactions">
-    <button class="btn small ghost" id="copyTag">Копировать тег</button>
-    <button class="btn small ghost" id="refreshBtn">↻ Обновить</button>
+    <button type="button" class="btn small ghost" id="copyTag">Копировать тег</button>
+    <button type="button" class="btn small ghost" id="refreshBtn">↻ Обновить</button>
    </div>
   </div>
 
   <div class="statgrid" id="mainStats"></div>
 
   <div class="subtabs">
-   <button class="subtab active" data-profile-tab="overview">Обзор</button>
-   <button class="subtab" data-profile-tab="brawlers">Бойцы</button>
-   <button class="subtab" data-profile-tab="club">Клуб</button>
-   <button class="subtab" data-profile-tab="extra">Данные аккаунта</button>
+   <button type="button" class="subtab active" data-profile-tab="overview">Обзор</button>
+   <button type="button" class="subtab" data-profile-tab="brawlers">Бойцы</button>
+   <button type="button" class="subtab" data-profile-tab="club">Клуб</button>
+   <button type="button" class="subtab" data-profile-tab="extra">Данные аккаунта</button>
   </div>
 
   <div class="profilepage active" id="page-overview">
@@ -329,7 +292,7 @@ footer b{color:white}
 
   <div class="profilepage" id="page-extra">
    <h3 class="section-label">Все доступные данные</h3>
-   <p class="subheading">Технические поля показаны с понятными названиями, где это возможно.</p>
+   <p class="subheading">Здесь находятся дополнительные поля, полученные от API.</p>
    <div class="data-list" id="allData"></div>
    <details style="margin-top:18px">
     <summary>Показать исходный ответ API (JSON)</summary>
@@ -341,18 +304,18 @@ footer b{color:white}
 
 <section class="section" id="faq">
  <h2 class="heading">Частые вопросы</h2>
- <p class="subheading">Подсказки по использованию сайта.</p>
+ <p class="subheading">Ответы на вопросы об использовании сайта.</p>
  <div class="faq-list">
-  <div class="faq-item"><button class="faq-q">Что такое drowk1o stats? <span class="arrow">⌄</span></button><div class="faq-a">Это независимый фанатский проект для просмотра доступной статистики игроков Brawl Stars.</div></div>
-  <div class="faq-item"><button class="faq-q">Как найти игрока? <span class="arrow">⌄</span></button><div class="faq-a">Открой вкладку «Поиск», введи тег и нажми «Найти игрока».</div></div>
-  <div class="faq-item"><button class="faq-q">Где найти свой тег? <span class="arrow">⌄</span></button><div class="faq-a">Открой профиль в игре. Тег находится под игровым именем. Его можно скопировать.</div></div>
-  <div class="faq-item"><button class="faq-q">Почему поиск не работает? <span class="arrow">⌄</span></button><div class="faq-a">Проверь тег. Если он правильный, возможно, API временно недоступен или ограничивает запросы.</div></div>
-  <div class="faq-item"><button class="faq-q">Почему некоторые показатели отсутствуют? <span class="arrow">⌄</span></button><div class="faq-a">Сайт показывает только те сведения, которые возвращает API. Не все данные доступны для каждого профиля.</div></div>
-  <div class="faq-item"><button class="faq-q">Почему бойцы показаны не полностью? <span class="arrow">⌄</span></button><div class="faq-a">Карточки бойцов используют сведения, которые API возвращает для каждого бойца. Если API не передаёт кубки или силу, эти показатели не появятся.</div></div>
-  <div class="faq-item"><button class="faq-q">Что такое сила бойца? <span class="arrow">⌄</span></button><div class="faq-a">Это уровень силы бойца, если он присутствует в ответе API.</div></div>
-  <div class="faq-item"><button class="faq-q">Можно ли пользоваться с телефона? <span class="arrow">⌄</span></button><div class="faq-a">Да. Интерфейс адаптируется под мобильные экраны и планшеты.</div></div>
-  <div class="faq-item"><button class="faq-q">Это официальный сайт Supercell? <span class="arrow">⌄</span></button><div class="faq-a">Нет. Это независимый фанатский проект, не связанный с Supercell.</div></div>
-  <div class="faq-item"><button class="faq-q">Где следить за обновлениями? <span class="arrow">⌄</span></button><div class="faq-a">В Telegram-канале проекта: @drowk1opilko.</div></div>
+  <div class="faq-item"><button type="button" class="faq-q">Что такое drowk1o stats? <span class="arrow">⌄</span></button><div class="faq-a">Это независимый фанатский проект для просмотра доступной статистики игроков Brawl Stars.</div></div>
+  <div class="faq-item"><button type="button" class="faq-q">Как найти игрока? <span class="arrow">⌄</span></button><div class="faq-a">Открой вкладку «Поиск», введи тег и нажми «Найти игрока».</div></div>
+  <div class="faq-item"><button type="button" class="faq-q">Где найти свой тег? <span class="arrow">⌄</span></button><div class="faq-a">Открой профиль в игре. Тег находится под игровым именем.</div></div>
+  <div class="faq-item"><button type="button" class="faq-q">Почему поиск не работает? <span class="arrow">⌄</span></button><div class="faq-a">Проверь тег. Если он правильный, возможно, API временно недоступен или ограничивает запросы.</div></div>
+  <div class="faq-item"><button type="button" class="faq-q">Почему некоторые показатели отсутствуют? <span class="arrow">⌄</span></button><div class="faq-a">Сайт показывает только те сведения, которые возвращает API.</div></div>
+  <div class="faq-item"><button type="button" class="faq-q">Почему бойцы показаны не полностью? <span class="arrow">⌄</span></button><div class="faq-a">Характеристики бойцов зависят от данных, которые передаёт API.</div></div>
+  <div class="faq-item"><button type="button" class="faq-q">Что такое сила бойца? <span class="arrow">⌄</span></button><div class="faq-a">Это уровень силы бойца, если он присутствует в ответе API.</div></div>
+  <div class="faq-item"><button type="button" class="faq-q">Можно ли пользоваться с телефона? <span class="arrow">⌄</span></button><div class="faq-a">Да. Интерфейс адаптирован для мобильных экранов и планшетов.</div></div>
+  <div class="faq-item"><button type="button" class="faq-q">Это официальный сайт Supercell? <span class="arrow">⌄</span></button><div class="faq-a">Нет. Это независимый фанатский проект.</div></div>
+  <div class="faq-item"><button type="button" class="faq-q">Где следить за обновлениями? <span class="arrow">⌄</span></button><div class="faq-a">В Telegram-канале проекта: @drowk1opilko.</div></div>
  </div>
 </section>
 
@@ -360,12 +323,12 @@ footer b{color:white}
  <h2 class="heading">Возможности сайта</h2>
  <p class="subheading">Инструменты для изучения аккаунтов Brawl Stars.</p>
  <div class="grid">
-  <article class="feature"><div class="feature-icon">📈</div><h3>Обзор аккаунта</h3><p>Основные показатели профиля в удобных карточках.</p><button class="btn small" data-go="search">Открыть поиск</button></article>
-  <article class="feature"><div class="feature-icon">🥊</div><h3>Каталог бойцов</h3><p>Список бойцов с фильтром и сортировкой по доступным характеристикам.</p><button class="btn small" data-go="search">Открыть поиск</button></article>
+  <article class="feature"><div class="feature-icon">📈</div><h3>Обзор аккаунта</h3><p>Основные показатели профиля в удобных карточках.</p><button type="button" class="btn small" data-go="search">Открыть поиск</button></article>
+  <article class="feature"><div class="feature-icon">🥊</div><h3>Каталог бойцов</h3><p>Список бойцов с фильтром и сортировкой.</p><button type="button" class="btn small" data-go="search">Открыть поиск</button></article>
   <article class="feature"><div class="feature-icon">👥</div><h3>Клуб</h3><p>Название клуба и другие доступные сведения.</p></article>
   <article class="feature"><div class="feature-icon">📋</div><h3>Копирование тега</h3><p>Быстрое копирование тега найденного аккаунта.</p></article>
   <article class="feature"><div class="feature-icon">🔄</div><h3>Обновление профиля</h3><p>Повторная загрузка информации об игроке.</p></article>
-  <article class="feature"><div class="feature-icon">🧩</div><h3>Полные данные API</h3><p>Возможность открыть исходный ответ API и проверить доступные поля.</p></article>
+  <article class="feature"><div class="feature-icon">🧩</div><h3>Полные данные API</h3><p>Можно посмотреть исходный ответ API.</p></article>
  </div>
 </section>
 
@@ -376,7 +339,7 @@ footer b{color:white}
   <div class="feature"><div class="feature-icon">❤️</div><h3>Создатель проекта</h3><p>drowk1o</p></div>
   <div class="feature"><div class="feature-icon">📢</div><h3>Telegram</h3><p>Новости и обновления проекта.</p><a class="btn small" href="https://t.me/drowk1opilko" target="_blank" style="display:inline-block;margin-top:14px;text-decoration:none">Открыть канал →</a></div>
   <div class="feature"><div class="feature-icon">🌐</div><h3>Источник данных</h3><p>BSInfo API. Сведения предоставляются сторонним сервисом.</p><a class="btn small ghost" href="https://bsinfox.com" target="_blank" style="display:inline-block;margin-top:14px;text-decoration:none">BSInfo →</a></div>
-  <div class="feature"><div class="feature-icon">⚠️</div><h3>Дисклеймер</h3><p>Проект не является официальным продуктом Supercell и не связан с компанией.</p></div>
+  <div class="feature"><div class="feature-icon">⚠️</div><h3>Дисклеймер</h3><p>Проект не является официальным продуктом Supercell.</p></div>
  </div>
 </section>
 
@@ -388,31 +351,101 @@ footer b{color:white}
 
 <script>
 (function(){
-"use strict";
 
 var currentTag = "";
 var currentPlayer = null;
-var lastSearch = "";
 
 var labels = {
- name:"Имя игрока",tag:"Тег игрока",trophies:"Текущие кубки",
- highestTrophies:"Рекорд кубков",expLevel:"Уровень опыта",
- "3vs3Victories":"Победы 3 на 3",soloVictories:"Победы в одиночку",
- duoVictories:"Победы в паре",club:"Клуб",nameColor:"Цвет имени",
- nameColorId:"ID цвета имени",iconId:"ID аватара",
- hasBrawlPass:"Статус Brawl Pass",isQualifiedFromChampionshipChallenge:"Квалификация чемпионата",
- victories:"Победы",draws:"Ничьи",defeats:"Поражения",
- rank:"Ранг",power:"Сила",level:"Уровень",id:"ID",
- trophiesFor:"Кубки",highestTrophies:"Рекорд кубков",
- starPoints:"Звёздные очки",soloVictories:"Одиночные победы",
- duoVictories:"Победы в паре",threeVsThreeVictories:"Победы 3 на 3",
- localizationName:"Название",localizeBotName:"Локализация имени",
- nameColorId:"ID цвета имени",icon:"Иконка"
+ name:"Имя игрока",
+ tag:"Тег игрока",
+ trophies:"Текущие кубки",
+ highestTrophies:"Рекорд кубков",
+ expLevel:"Уровень опыта",
+ "3vs3Victories":"Победы 3 на 3",
+ soloVictories:"Победы в одиночку",
+ duoVictories:"Победы в паре",
+ club:"Клуб",
+ nameColor:"Цвет имени",
+ nameColorId:"ID цвета имени",
+ iconId:"ID аватара",
+ hasBrawlPass:"Статус Brawl Pass",
+ victories:"Победы",
+ draws:"Ничьи",
+ defeats:"Поражения",
+ rank:"Ранг",
+ power:"Сила",
+ level:"Уровень",
+ id:"ID",
+ localizationName:"Название",
+ localizeBotName:"Локализация имени"
 };
+
+function byId(id){
+ return document.getElementById(id);
+}
 
 function label(key){
  if(labels[key]) return labels[key];
- return String(key)
-  .replace(/([a-z])([A-Z])/g,"$1 $2")
-  .replace(/[_-]/g," ")
-  .
+ return String(key).replace(/([a-z])([A-Z])/g,"$1 $2")
+  .replace(/[_-]/g," ");
+}
+
+function esc(value){
+ return String(value).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
+function val(value){
+ if(value===null) return "Нет данных";
+ if(typeof value==="boolean") return value?"Да":"Нет";
+ if(typeof value==="object") return JSON.stringify(value);
+ return String(value);
+}
+
+/* ПЕРЕКЛЮЧЕНИЕ ГЛАВНЫХ ВКЛАДОК */
+
+function showTab(name){
+ var sections=document.querySelectorAll(".section");
+ var buttons=document.querySelectorAll(".navbtn");
+ var i;
+
+ for(i=0;i<sections.length;i++){
+  sections[i].classList.remove("active");
+  if(sections[i].id===name) sections[i].classList.add("active");
+ }
+
+ for(i=0;i<buttons.length;i++){
+  buttons[i].classList.remove("active");
+  if(buttons[i].getAttribute("data-tab")===name){
+   buttons[i].classList.add("active");
+  }
+ }
+
+ window.scrollTo(0,0);
+}
+
+var navButtons=document.querySelectorAll("[data-tab]");
+for(var i=0;i<navButtons.length;i++){
+ navButtons[i].addEventListener("click",function(){
+  showTab(this.getAttribute("data-tab"));
+ });
+}
+
+var goButtons=document.querySelectorAll("[data-go]");
+for(var j=0;j<goButtons.length;j++){
+ goButtons[j].addEventListener("click",function(){
+  showTab(this.getAttribute("data-go"));
+ });
+}
+
+/* FAQ */
+
+var faqButtons=document.querySelectorAll(".faq-q");
+for(var k=0;k<faqButtons.length;k++){
+ faqButtons[k].addEventListener("click",function(){
+  var item=this.parentElement;
+  if(item.classList.contains("open")){
+   item.classList.remove("open");
+  }else{
+   item.classList.add("open
