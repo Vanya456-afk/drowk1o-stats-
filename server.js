@@ -5,7 +5,6 @@ import { fileURLToPath } from "url";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 app.use(express.static(__dirname));
@@ -27,7 +26,7 @@ app.get("/api/player/:tag", async (req, res) => {
 
   try {
     const response = await fetch(
-      `https://api.bsinfox.com/player/${encodeURIComponent(tag)}`
+      "https://api.bsinfox.com/player/" + encodeURIComponent(tag)
     );
 
     const result = await response.json();
@@ -39,19 +38,10 @@ app.get("/api/player/:tag", async (req, res) => {
       });
     }
 
-    const player = result.data || result;
-
-    if (!player || !player.name) {
-      return res.status(502).json({
-        message: "API вернул неожиданный ответ.",
-        details: result
-      });
-    }
-
-    res.json(player);
+    res.json(result.data || result);
 
   } catch (error) {
-    console.error("BSInfo error:", error);
+    console.error(error);
 
     res.status(502).json({
       message: "Не удалось подключиться к BSInfo API."
@@ -60,5 +50,5 @@ app.get("/api/player/:tag", async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`drowk1o stats запущен на порту ${PORT}`);
+  console.log("drowk1o stats запущен на порту " + PORT);
 });
