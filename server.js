@@ -4,8 +4,9 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 const app = express();
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 app.use(express.static(__dirname));
 
@@ -29,20 +30,31 @@ app.get("/api/player/:tag", async (req, res) => {
       `https://api.bsinfox.com/player/${encodeURIComponent(tag)}`
     );
 
-    const data = await response.json().catch(() => ({}));
+    const result = await response.json();
 
     if (!response.ok) {
       return res.status(response.status).json({
-        message: "Не удалось получить профиль игрока.",
-        details: data
+        message: "Ошибка BSInfo API",
+        details: result
       });
     }
 
-    res.json(data);
+    const player = result.data || result;
+
+    if (!player || !player.name) {
+      return res.status(502).json({
+        message: "API вернул неожиданный ответ.",
+        details: result
+      });
+    }
+
+    res.json(player);
 
   } catch (error) {
+    console.error("BSInfo error:", error);
+
     res.status(502).json({
-      message: "Ошибка подключения к BSInfo API."
+      message: "Не удалось подключиться к BSInfo API."
     });
   }
 });
